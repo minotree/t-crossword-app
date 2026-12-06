@@ -1,6 +1,8 @@
 import { App } from '@capacitor/app';
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, registerPlugin } from '@capacitor/core';
 import { AdMob, AdmobConsentStatus, InterstitialAdPluginEvents } from '@capacitor-community/admob';
+
+const ConsentState = registerPlugin<{ getConsentState(): Promise<Awaited<ReturnType<typeof AdMob.requestConsentInfo>>> }>('AdsConsentState');
 
 const TEST_AD_ID = 'ca-app-pub-8070497340255865/4148816263';//product  ca-app-pub-8070497340255865/4148816263
 const listeners = new Set<() => void>();
@@ -116,7 +118,15 @@ async function consent() {
     if (!active || document.hidden) throw new Error('App inactive');
     return AdMob.requestConsentInfo();
   }).finally(() => { consentRequest = undefined; });
-  let info = await diagnose('requestConsentInfo', consentRequest);
+  let info: Awaited<ReturnType<typeof AdMob.requestConsentInfo>>;
+  try { info = await diagnose('requestConsentInfo', consentRequest); }
+  catch (error) {
+    if (error instanceof AdTimeout) throw error;
+    const actual = await diagnose('getConsentState', ConsentState.getConsentState());
+    console.info('[MNU-ADMOB] consent recovery ' + JSON.stringify(actual));
+    if (actual.canRequestAds !== true) throw error;
+    info = actual;
+  }
   console.info(`[MNU-ADMOB] requestConsentInfo result status=${info.status} canRequestAds=${info.canRequestAds} privacyOptionsRequirementStatus=${info.privacyOptionsRequirementStatus} isConsentFormAvailable=${info.isConsentFormAvailable}`);
   update({ privacyRequired: info.privacyOptionsRequirementStatus === 'REQUIRED' });
   if (!active || document.hidden) return;
@@ -131,7 +141,7 @@ async function consent() {
   }
   update({ privacyRequired: info.privacyOptionsRequirementStatus === 'REQUIRED' });
   if (!active || document.hidden) return;
-  allowed = info.canRequestAds && info.status !== AdmobConsentStatus.REQUIRED && info.status !== AdmobConsentStatus.UNKNOWN;
+  allowed = info.canRequestAds === true;
   console.info(`[MNU-ADMOB] consent decision status=${info.status} canRequestAds=${info.canRequestAds} allowed=${allowed}`);
   if (!allowed) return;
   initialized ??= Promise.resolve().then(() => {

@@ -87,6 +87,7 @@ async function setup(t, options = {}) {
     return { remove: async () => {} };
   };
   const fixture = {
+    registerPlugin: () => ({ getConsentState: async () => options.consentState ?? { ...consentInfo, canRequestAds: false } }),
     App: { getState: async () => ({ isActive: state.active }), addListener: install },
     Capacitor: { getPlatform: () => state.platform },
     AdmobConsentStatus: { REQUIRED: 'REQUIRED', UNKNOWN: 'UNKNOWN' },
@@ -106,7 +107,7 @@ async function setup(t, options = {}) {
   // Mock only native imports; execute the real TypeScript adapter with Node 24.
   const hook = registerHooks({ resolve(specifier, context, next) {
     if (['@capacitor/app', '@capacitor/core', '@capacitor-community/admob'].includes(specifier)) {
-      const names = specifier === '@capacitor/app' ? 'App' : specifier === '@capacitor/core' ? 'Capacitor' : 'AdMob, AdmobConsentStatus, InterstitialAdPluginEvents';
+      const names = specifier === '@capacitor/app' ? 'App' : specifier === '@capacitor/core' ? 'Capacitor, registerPlugin' : 'AdMob, AdmobConsentStatus, InterstitialAdPluginEvents';
       return { url: `data:text/javascript,${encodeURIComponent(`export const { ${names} } = globalThis.${key};`)}`, shortCircuit: true };
     }
     return next(specifier, context);
@@ -307,5 +308,12 @@ test('reading a consent form is not timed out or duplicated by repeated start ca
   t.mock.timers.tick(60_000); const repeated = h.adapter.start(); await flush();
   assert.equal(h.calls.form, 1); assert.equal(h.calls.initialize, 0); assert.equal(h.calls.prepare, 0);
   form.resolve(consentInfo); await Promise.all([start, repeated]); await flush();
+  assert.equal(h.calls.initialize, 1); assert.equal(h.calls.prepare, 1);
+});
+
+test('UMP error recovers from actual SDK UNKNOWN/true state', async t => {
+  const h = await setup(t, { consent: () => { throw Error('no forms configured'); },
+    consentState: { ...consentInfo, status: 'UNKNOWN', canRequestAds: true } });
+  await h.adapter.start(); await flush();
   assert.equal(h.calls.initialize, 1); assert.equal(h.calls.prepare, 1);
 });
