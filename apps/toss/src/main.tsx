@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { TDSMobileAITProvider } from '@toss/tds-mobile-ait';
 import { App } from './App.js';
+import '@t-crossword/ui/puzzle/clue-number.css';
 import './styles.css';
 
 if (import.meta.env.VITE_TOSS_LAYOUT_DEBUG === 'true') {

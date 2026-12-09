@@ -304,7 +304,7 @@ export function App({ generatePuzzle = generateDevicePuzzle }: { generatePuzzle?
         <section className="settings-card" aria-labelledby="settings-vocabulary">
         <h3 id="settings-vocabulary">단어장 구성 안내</h3>
         <p className="settings-word-count">총 {defaultVocabList.length.toLocaleString('ko-KR')}개 단어</p>
-        <p>초급·중급·고급 3,339개는 2022 개정 교육과정의 교육부 지정 기본 어휘와 9급 공무원 시험 영어 어휘를 바탕으로 선별했습니다. 특급에는 학술·심화 영어 어휘 500개를 추가했습니다.</p>
+        <p>초급·중급·고급 3,335개는 2022 개정 교육과정의 교육부 지정 기본 어휘와 9급 공무원 시험 영어 어휘를 바탕으로 선별했습니다. 특급에는 학술·심화 영어 어휘 500개를 추가했습니다.</p>
         <dl className="settings-levels">
           <div><dt>초급</dt><dd>초등학교 권장 영어 어휘</dd></div>
           <div><dt>중급</dt><dd>중학교·고등학교 영어 공통과목 권장 어휘</dd></div>

@@ -93,8 +93,9 @@ button:focus-visible, input:focus-visible, section:focus-visible { outline: 3px 
 .home-shortcut-guide strong { color: #1b64da; }
 .shortcut-more { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 22px; border: 1px solid #c7ddfa; border-radius: 7px; background: #fff; color: #1b64da; font-weight: 700; vertical-align: middle; }
 .cell.solved { background: #e8f3ff; color: #1b64da; }
-.cell small { position: absolute; top: 1px; left: 2px; font-size: 8px; color: #6b7684; line-height: 1; }
-.cell span { padding-top: 5px; }
+.cell.mnu-numbered-cell { display: grid; }
+.cell-number:disabled { opacity: 1; }
+.cell:not(.mnu-numbered-cell) span { padding-top: 5px; }
 .clues { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 8px; border: 1px solid #e5e8eb; border-radius: 8px; background: #f9fafb; }
 .clue-headings, .clue-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .clue-headings { flex-shrink: 0; padding-right: 8px; margin-bottom: 8px; }

@@ -6,6 +6,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./tokens.css": "./src/tokens.css",
+    "./puzzle/clue-number.css": "./src/puzzle/clue-number.css",
     "./home/home.css": "./src/home/home.css",
     "./encouragement/encouragement.css": "./src/encouragement/encouragement.css"
   },

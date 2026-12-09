@@ -94,7 +94,6 @@ ion-button { --border-radius: 12px; font-weight: 600; text-transform: none; lett
 .mobile-board button, .mobile-board > span { min-width: 0; min-height: 0; overflow: hidden; position: relative; border: 0; padding: 0; background: #8b95a1; }
 .mobile-board button { display: grid; place-items: center; background: white; color: #191f28; font-size: clamp(10px, 2.8vw, 18px); line-height: 1; }
 .mobile-board button.solved { background: #e8f3ff; }
-.mobile-board small { position: absolute; top: 1px; left: 2px; font-size: 9px; }
 .mobile-clues { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .mobile-clues section { min-width: 0; }
 .mobile-clues section > div { max-height: 35vh; overflow: auto; }
@@ -229,13 +228,12 @@ ion-button { --border-radius: 12px; font-weight: 600; text-transform: none; lett
 .mobile-puzzle-layout { display: flex; flex-direction: column; flex: none; width: 100%; gap: 8px; container-type: normal; }
 .mobile-board-area { position: relative; width: 100%; flex-shrink: 0; margin-inline: auto; }
 .mobile-board { box-sizing: border-box; width: 100%; max-width: none; }
-.mobile-board small { font-size: var(--mobile-number-font, 9px); }
 .mobile-cell { position: relative; min-width: 0; min-height: 0; overflow: hidden; display: grid; place-items: center; background: white; color: #191f28; font-size: var(--mobile-cell-font, clamp(10px, 2.8vw, 18px)); line-height: 1; font-weight: 700; }
 .mobile-cell.blocked { background: #8b95a1; }
 .mobile-cell.solved { background: #e8f3ff; }
-.mobile-cell > span { padding-top: 5px; }
+.mobile-cell:not(.mnu-numbered-cell) > span { padding-top: 5px; }
 .mobile-board .mobile-cell-number { position: absolute; inset: 0; z-index: 1; display: block; background: transparent; }
-.mobile-cell-number:disabled { cursor: default; }
+.mobile-cell-number:disabled { cursor: default; opacity: 1; }
 .mobile-cell-number:focus-visible { outline: 2px solid #3182f6; outline-offset: -2px; }
 .mobile-all-hints-button { min-height: 44px; border: 1px solid #c7ddfa; border-radius: 12px; background: white; color: #1b64da; padding: 8px 12px; font: inherit; font-weight: 700; }
 .mobile-hint-overlay-heading { display: flex; flex-shrink: 0; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }

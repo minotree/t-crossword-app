@@ -1,9 +1,9 @@
 {
   "status": "integrated-source-not-released",
-  "original_words": 3339,
+  "original_words": 3335,
   "special_words": 500,
-  "total_words": 3839,
-  "old_identity_hash": "a88539457e21da73a7c0365c6d63c2bc306a35758f8fb4cea1e638abe37f5351",
+  "total_words": 3835,
+  "old_identity_hash": "0031e2a559294a210a39a67ee0782c5210d0bd66701e38a7327199d6d9d96e2d",
   "reviewed_input_sha256": {
     "001": "c1b72c0680fa95dc9d5b98bf6fb8b7f9293153ed437793e99661ab36b254efa1",
     "002": "a53da60ba1d517e63d019d0bdb6c73110f52b8a0ee6c971e3b678da70324466f",

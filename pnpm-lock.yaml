@@ -47,6 +47,9 @@ importers:
       '@t-crossword/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@t-crossword/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@t-crossword/utils':
         specifier: workspace:*
         version: link:../../packages/utils
@@ -102,6 +105,9 @@ importers:
       '@t-crossword/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@t-crossword/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@toss/tds-mobile':
         specifier: 2.5.1
         version: 2.5.1(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)

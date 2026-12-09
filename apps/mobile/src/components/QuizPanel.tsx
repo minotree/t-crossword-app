@@ -27,7 +27,6 @@ export const QuizPanel = forwardRef<QuizPanelHandle, {
     <div className="mobile-board-area" style={boardSize ? {
       width: `${boardSize}px`,
       '--mobile-cell-font': `${Math.max(10, Math.min(18, ((boardSize - 4 - 2 * (puzzle.size - 1)) / puzzle.size) * 0.45))}px`,
-      '--mobile-number-font': `${Math.max(9, Math.min(11, ((boardSize - 4 - 2 * (puzzle.size - 1)) / puzzle.size) * 0.28))}px`,
     } as CSSProperties : undefined}>
       <PuzzleBoard puzzle={puzzle} solvedIds={solvedIds} hintedCells={hintedCells} onSelectNumber={words => {
         if (words.length === 1) choose(words[0]);

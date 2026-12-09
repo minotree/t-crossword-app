@@ -31,6 +31,7 @@
     "@ionic/react-router": "^8.5.0",
     "@t-crossword/contracts": "workspace:*",
     "@t-crossword/core": "workspace:*",
+    "@t-crossword/ui": "workspace:*",
     "@t-crossword/utils": "workspace:*",
     "ionicons": "^7.4.0",
     "react": "^19.1.0",

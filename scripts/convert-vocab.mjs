@@ -69,7 +69,9 @@ function parseCsv(content) {
   return rows;
 }
 
-function convertCsvToWords(csvContent) {
+function convertCsvToWords(csvContent, existingWords) {
+  const identities = new Map(existingWords.map(item => [`${item.level}:${item.word}`, item.id]));
+  let nextId = Math.max(1, ...existingWords.map(item => Number(item.id.replace(/^word-/, '')))) + 1;
   const rows = parseCsv(csvContent.replace(/^\uFEFF/, ''));
   const [header, ...records] = rows;
 
@@ -91,6 +93,7 @@ function convertCsvToWords(csvContent) {
     const word = rawWord.trim().toUpperCase();
 
     if (!level) throw new Error(`${recordNumber}번째 레코드의 난이도를 확인하세요: ${rawLevel}`);
+    if (!/^[A-Z]+$/.test(word)) throw new Error(`${recordNumber}번째 레코드의 단어는 영문 알파벳만 허용합니다: ${word}`);
     if (word.length < 3) {
       console.warn(`경고: ${recordNumber}번째 레코드의 단어 "${word}"는 3글자 미만이라 제외합니다.`);
       return;
@@ -98,7 +101,7 @@ function convertCsvToWords(csvContent) {
     if (!rawMeaning.trim()) throw new Error(`${recordNumber}번째 레코드에 뜻이 없습니다.`);
 
     words.push({
-      id: `word-${recordNumber}`,
+      id: identities.get(`${level}:${word}`) ?? `word-${nextId++}`,
       level,
       word,
       meaning: rawMeaning.trim(),
@@ -124,7 +127,8 @@ const outputPath = path.resolve('packages/core/src/assets/vocab.json');
 
 try {
   const csvContent = fs.readFileSync(csvPath, 'utf8');
-  const words = convertCsvToWords(csvContent);
+  const existingWords = fs.existsSync(outputPath) ? JSON.parse(fs.readFileSync(outputPath, 'utf8')) : [];
+  const words = convertCsvToWords(csvContent, existingWords);
   fs.writeFileSync(outputPath, `${JSON.stringify(words, null, 2)}\n`, 'utf8');
   console.log(`변환 완료: ${words.length}개 단어를 ${outputPath}에 저장했습니다.`);
 } catch (error) {

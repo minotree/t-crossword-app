@@ -8974,30 +8974,6 @@
     "isQuizUsed": false
   },
   {
-    "id": "word-750",
-    "level": "beginner",
-    "word": "TWENTY-FIRST",
-    "meaning": "스물한 번째의; 제21의",
-    "partOfSpeech": "형용사; 명사",
-    "example": "This is my twenty-first birthday.",
-    "exampleMeaning": "오늘은 내 스물한 번째 생일입니다.",
-    "synonym": "21st",
-    "isBookmarked": false,
-    "isQuizUsed": false
-  },
-  {
-    "id": "word-751",
-    "level": "beginner",
-    "word": "TWENTY-THIRD",
-    "meaning": "스물세 번째의; 제23의",
-    "partOfSpeech": "형용사; 명사",
-    "example": "She finished in twenty-third place.",
-    "exampleMeaning": "그녀는 23위로 경기를 마쳤습니다.",
-    "synonym": "23rd",
-    "isBookmarked": false,
-    "isQuizUsed": false
-  },
-  {
     "id": "word-752",
     "level": "beginner",
     "word": "CATCH",
@@ -11478,18 +11454,6 @@
     "example": "Each paragraph should have one main idea.",
     "exampleMeaning": "각 문단에는 하나의 중심 생각이 있어야 한다.",
     "synonym": "section, passage",
-    "isBookmarked": false,
-    "isQuizUsed": false
-  },
-  {
-    "id": "word-959",
-    "level": "intermediate",
-    "word": "LIVING ROOM",
-    "meaning": "거실",
-    "partOfSpeech": "명사",
-    "example": "The family gathered in the living room.",
-    "exampleMeaning": "가족이 거실에 모였다.",
-    "synonym": "lounge, sitting room",
     "isBookmarked": false,
     "isQuizUsed": false
   },
@@ -33762,18 +33726,6 @@
     "example": "Small companies must innovate to remain competitive.",
     "exampleMeaning": "소기업은 경쟁력을 유지하려면 혁신해야 한다.",
     "synonym": "modernize; pioneer",
-    "isBookmarked": false,
-    "isQuizUsed": false
-  },
-  {
-    "id": "word-2816",
-    "level": "advanced",
-    "word": "VIGOR/VIGOUR",
-    "meaning": "활력; 힘; 열정",
-    "partOfSpeech": "명사",
-    "example": "She approached the new project with vigor.",
-    "exampleMeaning": "그녀는 활력 넘치게 새 프로젝트에 착수했다.",
-    "synonym": "energy; vitality",
     "isBookmarked": false,
     "isQuizUsed": false
   },

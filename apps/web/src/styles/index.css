@@ -1,18 +1,9 @@
 @import "tailwindcss";
 
-/* Size start numbers against their own cell, independent of viewport/grid count. */
-.mnu-web-crossword-number { top: 1px; left: 1px; font-size: 8px; }
-@media (min-width: 640px) {
-  .mnu-web-crossword-number { font-size: 10px; }
-}
+.mnu-web-crossword-cell:not(.mnu-numbered-cell) { display: flex; }
 @supports (container-type: inline-size) {
   .mnu-web-crossword-cell { container-type: inline-size; }
   .mnu-web-crossword-letter { top: 0; font-size: clamp(12px, 45cqw, 40px); }
-  .mnu-web-crossword-number {
-    font-size: clamp(8px, 22cqw, 16px);
-    top: clamp(1px, 2.5cqw, 3px);
-    left: clamp(1px, 2.5cqw, 3px);
-  }
 }
 
 /* Fill spare quiz height without shrinking the board or clipping long text. */

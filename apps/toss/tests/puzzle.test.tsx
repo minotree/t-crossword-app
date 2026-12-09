@@ -25,7 +25,7 @@ describe('Toss crossword UI', () => {
     const hidden = renderToStaticMarkup(<PuzzleBoard puzzle={puzzle} solvedIds={[]} />);
     expect(hidden).not.toMatch(/<span>[A-Za-z]<\/span>/);
     const solved = renderToStaticMarkup(<PuzzleBoard puzzle={puzzle} solvedIds={[word.id]} />);
-    expect((solved.match(/cell  solved/g) ?? []).length).toBe(word.word.length);
+    expect((solved.match(/class="cell [^"]*\bsolved\b/g) ?? []).length).toBe(word.word.length);
     expect(solved).toContain(`1/${puzzle.words.length}개 완료`);
   });
 

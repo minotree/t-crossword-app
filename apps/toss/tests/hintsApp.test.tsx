@@ -89,7 +89,7 @@ it('selects special difficulty, counts only its words, and exposes the content n
   expect(generatePuzzle.mock.calls.at(-1)?.slice(0, 2)).toEqual(['special', 10]);
   expect(container.querySelector('.quiz-learning-progress')?.textContent).toBe('학습완료 1 / 500');
   await click('설정');
-  expect(container.textContent).toContain('3,839');
+  expect(container.textContent).toContain('3,835');
   expect(container.textContent).toContain('학술·심화 영어 어휘 500개');
   expect(container.querySelector('details pre')?.textContent).toContain('WordNet 3.0 Copyright 2006 by Princeton University.');
 });

@@ -27,14 +27,14 @@ def main():
     words = json.loads(vocabulary_path.read_text(encoding='utf-8'))
     with (ROOT / 'words_completed.csv').open(encoding='utf-8-sig', newline='') as handle:
         csv_words = list(csv.DictReader(handle))
-    assert len(csv_words) == len(words) == 3839
-    for record_number, (row, word) in enumerate(zip(csv_words, words), start=2):
-        assert word['id'] == f'word-{record_number}'
+    assert len(csv_words) == len(words) == 3835
+    for row, word in zip(csv_words, words):
         assert row['영단어'].strip().upper() == word['word'] and row['예문'].strip() == word['example']
     records = json.loads((CONTENT / 'full-manifest.json').read_text(encoding='utf-8'))
     generation = json.loads((CONTENT / 'full-generation-report.json').read_text(encoding='utf-8'))
-    assert len(words) == len(records) == generation['completed'] == 3839 and not generation['failures']
-    assert generation['vocabularySha256'] == sha(vocabulary_path.read_bytes())
+    # Audio generation history includes removed words; keep their files for older apps.
+    assert len(records) == generation['completed'] and not generation['failures']
+    assert {word['id'] for word in words} <= records.keys()
     levels, byte_count, duration = Counter(), 0, 0
     runtime, public_records = {}, {}
     for word in words:
@@ -85,7 +85,7 @@ Model provenance and generation hashes are recorded in the project content/word-
 '''
     (PUBLIC / 'NOTICE.txt').write_text(notice, encoding='utf-8')
     manifest = {'schemaVersion': 1, 'createdDate': '2026-10-26', 'language': 'en-US', 'voice': 'af_heart',
-                'pauseMs': 500, 'audioPath': 'word-audio/', 'vocabularySha256': generation['vocabularySha256'],
+                'pauseMs': 500, 'audioPath': 'word-audio/', 'vocabularySha256': sha(vocabulary_path.read_bytes()),
                 'sourceCsvSha256': sha((ROOT / 'words_completed.csv').read_bytes()), 'entries': public_records}
     (PUBLIC / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (PUBLIC / '_headers').write_text('/word-audio/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n  X-Content-Type-Options: nosniff\n/manifest.json\n  Cache-Control: no-cache\n  Access-Control-Allow-Origin: *\n', encoding='utf-8')
@@ -107,7 +107,7 @@ Model provenance and generation hashes are recorded in the project content/word-
     assert json.loads((PUBLIC / 'manifest.json').read_text(encoding='utf-8')) == manifest
     # Publish application data only after every clip and the upload package have passed.
     (ROOT / 'apps/toss/src/data/word-audio.json').write_text(json.dumps(runtime, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    report = {'checkedDate': '2026-10-26', 'words': len(records), 'pauseMs': 500, 'levelCounts': dict(levels),
+    report = {'checkedDate': '2026-10-26', 'words': len(words), 'pauseMs': 500, 'levelCounts': dict(levels),
               'audioBytes': byte_count, 'audioSeconds': round(duration, 2), 'retainedSampleFiles': len(retained),
               'publicFileCount': len(files), 'publicBytes': sum(path.stat().st_size for path in files),
               'zipBytes': OUT.with_suffix('.zip').stat().st_size, 'runtimeManifestCount': len(runtime),
