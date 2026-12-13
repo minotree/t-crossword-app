@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 .mnu-web-crossword-cell:not(.mnu-numbered-cell) { display: flex; }
+/* Keep letters centered at the same height regardless of a clue number. */
+.mnu-web-crossword-cell.mnu-numbered-cell { grid-template-rows: minmax(0, 1fr); }
+.mnu-web-crossword-cell > .mnu-cell-letter { grid-row: 1; top: 0; }
 @supports (container-type: inline-size) {
   .mnu-web-crossword-cell { container-type: inline-size; }
   .mnu-web-crossword-letter { top: 0; font-size: clamp(12px, 45cqw, 40px); }
