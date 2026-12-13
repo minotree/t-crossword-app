@@ -23,7 +23,6 @@
   grid-row: 2;
   top: 0;
   padding: 0;
-  font-size: clamp(10px, 2.7vw, 14px);
   line-height: 1;
 }
 
