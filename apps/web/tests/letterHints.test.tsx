@@ -52,6 +52,30 @@ async function closeWord() {
   await act(async () => button?.click());
 }
 
+it('toggles the bottom clue button, focuses the list and restores focus on close or Escape', async () => {
+  await act(async () => root.render(<QuizPage />));
+  const toggle = container.querySelector<HTMLButtonElement>('.mnu-web-quiz-hints-button');
+  if (!toggle) throw new Error('Clue toggle missing');
+  // jsdom does not provide layout rectangles used by the focus-return guard.
+  vi.spyOn(toggle, 'getClientRects').mockReturnValue(Object.assign([new DOMRect()], {
+    item: (index: number) => index === 0 ? new DOMRect() : null,
+  }));
+  await click('문제 전체 보기');
+  const list = container.querySelector<HTMLElement>('[aria-label="문제 목록"]');
+  expect(document.activeElement).toBe(list);
+  expect(toggle.textContent?.trim()).toBe('문제 전체 닫기');
+  expect(toggle.getAttribute('aria-expanded')).toBe('true');
+  expect(container.querySelector('#puzzle-hints h2')).toBeNull();
+  expect(container.querySelector('#puzzle-hints')?.textContent).not.toContain('문제 전체 보기');
+  await click('문제 전체 닫기');
+  expect(toggle.getAttribute('aria-expanded')).toBe('false');
+  expect(document.activeElement).toBe(toggle);
+  await click('문제 전체 보기');
+  await act(async () => list?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
+  expect(toggle.getAttribute('aria-expanded')).toBe('false');
+  expect(document.activeElement).toBe(toggle);
+});
+
 it('selects and completes a word from the single shared clue list without opening an overlay first', async () => {
   await act(async () => root.render(<QuizPage />));
   expect(container.querySelectorAll('#puzzle-hints')).toHaveLength(1);
@@ -67,7 +91,8 @@ it('selects and completes a word from the single shared clue list without openin
   const completed = Array.from(container.querySelectorAll<HTMLButtonElement>('#puzzle-hints [aria-label="문제 목록"] button'))
     .find(button => button.textContent?.includes('곰'));
   expect(completed?.disabled).toBe(true);
-  expect(completed?.textContent).toContain('정답: BEAR');
+  expect(completed?.textContent).toContain('✓ 곰');
+  expect(completed?.textContent).not.toContain('정답: BEAR');
   expect(container.querySelectorAll('#puzzle-hints')).toHaveLength(1);
 });
 async function type(input: HTMLInputElement, value: string) {

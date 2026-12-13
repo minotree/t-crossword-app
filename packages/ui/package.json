@@ -7,6 +7,7 @@
     ".": "./src/index.ts",
     "./tokens.css": "./src/tokens.css",
     "./puzzle/clue-number.css": "./src/puzzle/clue-number.css",
+    "./puzzle/clue-list.css": "./src/puzzle/clue-list.css",
     "./home/home.css": "./src/home/home.css",
     "./encouragement/encouragement.css": "./src/encouragement/encouragement.css"
   },

@@ -54,8 +54,7 @@
     min-height: calc(var(--mnu-web-quiz-encouragement-height, 0px) + 120px + clamp(16px, 2vh, 24px));
     gap: clamp(16px, 2vh, 24px);
   }
-  .mnu-web-quiz-controls > .mnu-web-quiz-hints-button,
-  .mnu-web-quiz-clues-toolbar { display: none; }
+  .mnu-web-quiz-controls > .mnu-web-quiz-hints-button { display: none; }
   .mnu-web-quiz-controls > .mnu-web-quiz-clues {
     display: flex;
     position: relative;
@@ -73,25 +72,11 @@
   .mnu-web-quiz-summary { max-width: 1632px; }
   .mnu-web-quiz-board-frame { width: min(100%, var(--mnu-web-board-size, 800px)); }
   .mnu-web-quiz-clues {
-    --mnu-web-clue-font: clamp(14px, min(1.15vw, 1.9vh), 20px);
+    --mnu-clue-font: clamp(14px, min(1.15vw, 1.9vh), 20px);
+    --mnu-clue-small-font: clamp(12px, min(1vw, 1.65vh), 18px);
+    --mnu-clue-length-font: clamp(11px, min(.85vw, 1.5vh), 16px);
     padding: clamp(8px, 1vw, 16px);
   }
-  .mnu-web-quiz-clues .mnu-web-clue-heading { font-size: var(--mnu-web-clue-font); }
-  .mnu-web-quiz-clues .mnu-web-clue-card {
-    padding: clamp(8px, .75vw, 14px);
-    gap: clamp(6px, .6vw, 12px);
-    margin-top: clamp(6px, .6vw, 12px);
-  }
-  .mnu-web-quiz-clues .mnu-web-clue-card:first-child { margin-top: 0; }
-  .mnu-web-quiz-clues .mnu-web-clue-meaning { font-size: var(--mnu-web-clue-font); }
-  .mnu-web-quiz-clues .mnu-web-clue-number {
-    width: 1.8em;
-    height: 1.8em;
-    font-size: clamp(12px, min(1vw, 1.65vh), 18px);
-  }
-  .mnu-web-quiz-clues .mnu-web-clue-length { font-size: clamp(11px, min(.85vw, 1.5vh), 16px); }
-  .mnu-web-quiz-clues .mnu-web-clue-synonym,
-  .mnu-web-quiz-clues .mnu-web-clue-answer { font-size: clamp(12px, min(1vw, 1.65vh), 18px); }
   .mnu-web-quiz-controls .mnu-web-quiz-encouragement-content { max-width: none; }
   .mnu-web-quiz-controls .mnu-encouragement > p[lang="en"] { font-size: clamp(16px, min(1.3vw, 2.1vh), 22px); }
   .mnu-web-quiz-controls .mnu-encouragement > p[lang="ko"] { font-size: clamp(14px, min(1.1vw, 1.8vh), 18px); }

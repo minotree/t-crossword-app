@@ -16,7 +16,7 @@ import { PortraitRecommendation } from '../components/PortraitRecommendation.js'
 export function QuizPage() {
   const [showHints, setShowHints] = useState(false);
   const hintsButtonRef = useRef<HTMLButtonElement>(null);
-  const closeHintsRef = useRef<HTMLButtonElement>(null);
+  const clueListRef = useRef<HTMLDivElement>(null);
   const mainRef = useRef<HTMLElement>(null);
   const stackRef = useRef<HTMLDivElement>(null);
   const encouragementRef = useRef<HTMLDivElement>(null);
@@ -25,7 +25,7 @@ export function QuizPage() {
     if (hintsButtonRef.current?.getClientRects().length) hintsButtonRef.current.focus();
   };
   useEffect(() => {
-    if (showHints) closeHintsRef.current?.focus();
+    if (showHints) clueListRef.current?.focus();
   }, [showHints]);
   const {
     wordProgressError,
@@ -165,13 +165,9 @@ export function QuizPage() {
         <section id="puzzle-hints" aria-label="퍼즐 문제" onKeyDown={(event) => {
           if (event.key === 'Escape' && getComputedStyle(stackRef.current ?? event.currentTarget).display !== 'grid') { event.stopPropagation(); closeHints(); }
         }} className={`mnu-web-quiz-clues ${showHints ? 'mnu-web-quiz-clues--open' : ''} z-10 min-h-0 flex-col overflow-hidden rounded-lg border border-slate-200 bg-slate-50 p-2 shadow-sm`}>
-          <div className="mnu-web-quiz-clues-toolbar mb-2 flex shrink-0 items-center justify-between gap-2">
-            <h2 className="font-bold text-slate-900">문제 전체 보기</h2>
-            <button ref={closeHintsRef} type="button" onClick={closeHints}
-              className="min-h-11 rounded-lg bg-white px-3 text-sm font-bold text-indigo-700 focus-visible:outline-2 focus-visible:outline-indigo-600">닫기</button>
-          </div>
           <div className="min-h-0 flex-1">
           <HintListSection
+            listRef={clueListRef}
             words={puzzle.words}
             solvedWordIds={solvedWordIds}
             selectedWord={selectedWord}
@@ -183,7 +179,7 @@ export function QuizPage() {
         <button ref={hintsButtonRef} type="button" aria-expanded={showHints} aria-controls={showHints ? 'puzzle-hints' : undefined}
           disabled={!puzzle} onClick={() => showHints ? closeHints() : setShowHints(true)}
           className="mnu-web-quiz-hints-button min-h-11 w-full shrink-0 rounded-xl border border-indigo-200 bg-white px-3 text-sm font-bold text-indigo-700 hover:bg-indigo-50 focus-visible:outline-2 focus-visible:outline-indigo-600 disabled:opacity-50">
-          문제 전체 보기
+          {showHints ? '문제 전체 닫기' : '문제 전체 보기'}
         </button>
         {!!puzzle?.words.length && encouragement && <div className="mnu-web-quiz-encouragement-slot">
           <div ref={encouragementRef} className="mnu-web-quiz-encouragement-content">

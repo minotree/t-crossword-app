@@ -1,0 +1,56 @@
+.mnu-clue-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  color: #191f28;
+}
+.mnu-clue-list__headings, .mnu-clue-list__scroll {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.mnu-clue-list__headings { flex-shrink: 0; margin-bottom: 8px; }
+.mnu-clue-list__headings h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 0;
+  font-size: var(--mnu-clue-font, 14px);
+  font-weight: 700;
+}
+.mnu-clue-list__progress { color: #1b64da; font-size: var(--mnu-clue-small-font, 12px); font-weight: 400; white-space: nowrap; }
+.mnu-clue-list__scroll {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  align-content: start;
+}
+.mnu-clue-list__group { min-width: 0; }
+.mnu-clue-list__card {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  padding: 8px;
+  margin-bottom: 8px;
+  background: #e8f3ff;
+  color: #1b64da;
+  text-align: left;
+  font: inherit;
+  font-size: var(--mnu-clue-font, 14px);
+  line-height: 1.45;
+  cursor: pointer;
+}
+.mnu-clue-list__card--selected { box-shadow: inset 0 0 0 2px #3182f6; }
+.mnu-clue-list__card:disabled { background: #f2f4f6; color: #6b7684; cursor: default; }
+.mnu-clue-list__line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.mnu-clue-list__line > span { min-width: 0; overflow-wrap: anywhere; }
+.mnu-clue-list__line small { flex-shrink: 0; font-size: var(--mnu-clue-length-font, 11px); color: #6b7684; white-space: nowrap; }
+.mnu-clue-list__synonym { display: block; margin-top: 4px; color: #6d28d9; font-size: var(--mnu-clue-small-font, 12px); overflow-wrap: anywhere; }
+.mnu-clue-list__scroll:focus-visible, .mnu-clue-list__card:focus-visible { outline: 2px solid #3182f6; outline-offset: -2px; }
